@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "harinsight"
+dynamic = ["version"]
+description = "DataFrame-based HTTP Archive analysis and request visualizations"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = ["pandas>=2.0"]
+keywords = ["har", "http", "network", "performance", "pandas"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Internet :: WWW/HTTP",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.7"]
+dev = ["pytest>=7.4", "ruff>=0.11", "matplotlib>=3.7", "pyarrow>=14"]
+publish = ["build>=1.2", "twine>=6.1"]
+parquet = ["pyarrow>=14"]
+
+[tool.setuptools.dynamic]
+version = {attr = "harinsight.__version__"}
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["harinsight", "harinsight.*"]
+
+[tool.setuptools.package-data]
+harinsight = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
